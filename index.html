@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Face Webcam Auth (LocalStorage)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <h1>Reconhecimento Facial (Webcam)</h1>
+      <p class="sub">Cadastro e verificação usando LocalStorage (apenas para testes).</p>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>Webcam</h2>
+
+        <div class="videoBox">
+          <video id="video" autoplay playsinline muted></video>
+          <canvas id="overlay"></canvas>
+        </div>
+
+        <div class="row">
+          <label class="label">
+            ID do usuário
+            <input id="userId" type="text" placeholder="ex: vinicius" value="vinicius" />
+          </label>
+
+          <label class="label">
+            Threshold (0.35 ~ 0.6)
+            <input id="threshold" type="number" step="0.01" min="0.20" max="1.00" value="0.45" />
+          </label>
+        </div>
+
+        <div class="btns">
+          <button id="btnStart" class="btn">Iniciar câmera</button>
+          <button id="btnEnroll" class="btn primary" disabled>Cadastrar face</button>
+          <button id="btnVerify" class="btn ok" disabled>Verificar / Liberar</button>
+          <button id="btnClear" class="btn danger">Limpar cadastro</button>
+        </div>
+
+        <div class="status">
+          <div><span class="k">Status:</span> <span id="status">Aguardando...</span></div>
+          <div><span class="k">Usuário salvo:</span> <span id="savedInfo">—</span></div>
+          <div><span class="k">Distância:</span> <span id="distance">—</span></div>
+          <div><span class="k">Resultado:</span> <span id="result">—</span></div>
+        </div>
+
+        <details class="help">
+          <summary>Ajuda rápida</summary>
+          <ul>
+            <li>Use um ambiente bem iluminado e encare a câmera.</li>
+            <li>Durante o cadastro, mantenha só 1 rosto no vídeo.</li>
+            <li>Se der falso positivo/negativo, ajuste o <b>threshold</b>.</li>
+          </ul>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>“Coisa liberada”</h2>
+        <p>Quando o reconhecimento bater, este bloco destrava.</p>
+
+        <div id="lockedBox" class="locked">
+          <div class="lockIcon">🔒</div>
+          <div class="lockText">
+            <div class="title">Bloqueado</div>
+            <div class="desc">Faça a verificação facial para liberar.</div>
+          </div>
+        </div>
+
+        <div id="unlockedBox" class="unlocked hidden">
+          <div class="lockIcon">✅</div>
+          <div class="lockText">
+            <div class="title">Liberado</div>
+            <div class="desc">Reconhecimento confirmado.</div>
+          </div>
+
+          <div class="secret">
+            <div class="secretTitle">Conteúdo liberado</div>
+            <p>liberar acesso, mostrar uma rota, abrir um menu, etc.</p>
+          </div>
+
+          <button id="btnRelock" class="btn">Bloquear novamente</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <small>⚠️ Sem liveness/anti-spoofing. Para produção, precisa reforçar segurança.</small>
+    </footer>
+  </div>
+
+  <!-- Face API -->
+  <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+  <script defer src="script.js"></script>
+</body>
+</html>
